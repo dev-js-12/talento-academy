@@ -8,7 +8,7 @@ const MAX_TURN_CHARS = 4000;
 
 export interface StartInterviewInput {
   interviewType: 'technical' | 'behavioral' | 'mixed';
-  role: string;
+  role?: unknown;
   difficulty: 'beginner' | 'intermediate' | 'advanced';
   language?: InterviewLanguage;
 }
@@ -275,7 +275,7 @@ async function evaluateSession(session: IInterviewSession): Promise<EvaluationRe
 }
 
 export async function startInterviewSession(studentId: string, input: StartInterviewInput) {
-  const role = input.role.trim();
+  const role = typeof input?.role === 'string' ? input.role.trim() : '';
   if (role.length < 3 || role.length > 120) {
     throw new AppError('Interview role must contain 3 to 120 characters', 400, 'VALIDATION_ERROR');
   }

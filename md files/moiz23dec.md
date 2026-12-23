@@ -78,3 +78,16 @@
 - Authenticated locally as the seeded Admin, Teacher, and Student. Admin, teacher-self-service, and student-self-service list/read checks returned 200; a student request to an Admin course route returned 403.
 - Created and published a course locally; the thumbnail URL was present in both Admin and public GET responses. Created and published a workshop; it appeared in the public list, and a Student create attempt returned 403.
 - The first thumbnail smoke attempt queried a still-draft course publicly and got the expected hidden/not-available result; after publishing it, both reads passed.
+
+## Interview Validation Bug Follow-up
+
+- The feature branch did not contain the interview session endpoint code that had since landed on `main`; the initial fix commit added the four required backend interview-session files only. The PR conflict follow-up below then merged current `origin/main` so the branch includes the teammate changes already on the PR base.
+- Fixed session startup validation to accept only a string role before trimming and to return `400 VALIDATION_ERROR` for missing, non-string, blank, or too-short roles.
+- Added an HTTP regression test for missing, numeric, and blank roles. Targeted test: **3 passed, 0 failed**. `npm run lint` and `npm run build` passed. Full suite: **69 passed, 0 failed, 0 skipped** across 10 suites.
+- Added the mock interview session endpoints and role constraints to OpenAPI.
+
+## PR #16 Conflict Follow-up
+
+- Fetched `origin/main` at `7001b3d` and merged it into `feat/moiz-backend`; the only conflict was the interview role declaration/trim logic. Kept the safe string guard and the `400 VALIDATION_ERROR` path.
+- The merge brings current main into the branch; no frontend code was manually edited for this fix.
+- Post-merge lint and build passed. Full suite: **69 passed, 0 failed, 0 skipped** across 10 suites. `git diff --check` passed and no conflict markers remain.

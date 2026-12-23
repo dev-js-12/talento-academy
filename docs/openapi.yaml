@@ -570,6 +570,25 @@ paths:
       summary: Generate mock interview questions (student)
       security: [{ bearerAuth: [] }]
       responses: { '200': { description: Generated interview questions } }
+  /api/ai/mock-interview/sessions:
+    get:
+      summary: List the authenticated student's interview sessions
+      security: [{ bearerAuth: [] }]
+      responses: { '200': { description: Interview session list } }
+    post:
+      summary: Start a mock interview session (role must be a nonblank string of 3 to 120 characters)
+      security: [{ bearerAuth: [] }]
+      responses: { '201': { description: Interview session started }, '400': { description: Invalid session input } }
+  /api/ai/mock-interview/sessions/{sessionId}:
+    get:
+      summary: Get an authenticated student's interview session
+      security: [{ bearerAuth: [] }]
+      responses: { '200': { description: Interview session }, '404': { description: Session not found } }
+  /api/ai/mock-interview/sessions/{sessionId}/turns:
+    post:
+      summary: Submit a turn in an in-progress interview session
+      security: [{ bearerAuth: [] }]
+      responses: { '200': { description: Interview response }, '404': { description: Session not found } }
   /api/ai/mock-interview/evaluate:
     post:
       summary: Evaluate mock interview answers (student)
